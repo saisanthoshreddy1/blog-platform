@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blogify — Author Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Navigation Header -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/" class="nav-brand">✍️ Blogify <span class="badge badge-dashboard">Dashboard</span></a>
+      <div class="nav-links" id="nav-links">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/dashboard" class="nav-link active">Dashboard</a>
+        <span class="nav-user-greeting" id="nav-user-greeting" style="display:none;"></span>
+        <button class="btn btn-sm btn-danger" id="nav-logout">Logout</button>
+      </div>
+      <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="dashboard-layout">
+      <!-- Create Post Form Panel -->
+      <section class="card publish-section">
+        <h2 id="form-title">📝 Write a New Story</h2>
+        <form id="post-form">
+          <input type="hidden" id="edit-post-id">
+          
+          <div class="form-group">
+            <label for="post-title">Story Title *</label>
+            <input
+              type="text"
+              id="post-title"
+              placeholder="e.g. 10 Tips for Better Web Performance"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="post-image">Image URL (Optional)</label>
+            <input
+              type="url"
+              id="post-image"
+              placeholder="e.g. https://images.unsplash.com/photo-..."
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="post-content">Story Content *</label>
+            <textarea
+              id="post-content"
+              placeholder="Tell your story..."
+              rows="8"
+              required
+            ></textarea>
+          </div>
+
+          <div id="post-form-error" class="form-error"></div>
+          
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="post-submit-btn">Publish Story</button>
+            <button type="button" class="btn btn-secondary" id="cancel-edit-btn" style="display:none;">Cancel Edit</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Manage Posts Panel -->
+      <section class="manage-posts-section">
+        <h2>Your Published Stories</h2>
+        <div class="loading-state" id="manage-loading">
+          <div class="spinner"></div>
+          <p>Loading your stories...</p>
+        </div>
+        
+        <div class="empty-state" id="manage-empty" style="display:none;">
+          <div class="empty-icon">✍️</div>
+          <h3>No stories yet</h3>
+          <p>Use the form on the left to write and publish your first story!</p>
+        </div>
+
+        <div class="dashboard-posts-list" id="dashboard-posts-list">
+          <!-- Rendered dynamically -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Blogify. Built with Vanilla JS, Node.js, Express & PostgreSQL.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

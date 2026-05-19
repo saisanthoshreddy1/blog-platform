@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blogify — Post Detail</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Navigation Header -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/" class="nav-brand">✍️ Blogify</a>
+      <div class="nav-links" id="nav-links">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/dashboard" class="nav-link" id="nav-dashboard" style="display:none;">Dashboard</a>
+        <span class="nav-user-greeting" id="nav-user-greeting" style="display:none;"></span>
+        <a href="/login" class="nav-link" id="nav-login">Login</a>
+        <a href="/register" class="nav-link" id="nav-register">Register</a>
+        <button class="btn btn-sm btn-danger" id="nav-logout" style="display:none;">Logout</button>
+      </div>
+      <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Back to Feed link -->
+    <div style="margin-bottom:1.5rem;">
+      <a href="/" class="back-link">← Back to home feed</a>
+    </div>
+
+    <!-- Post Article Container -->
+    <article class="post-detail-container" id="post-detail-container">
+      <div class="loading-state" id="post-loading">
+        <div class="spinner"></div>
+        <p>Loading post details...</p>
+      </div>
+      <!-- Rendered dynamically -->
+    </article>
+
+    <!-- Comments Section -->
+    <section class="comments-section" id="comments-section" style="display:none;">
+      <h2>Comments (<span id="comments-count">0</span>)</h2>
+
+      <!-- Add Comment Form (Visible to logged-in users only) -->
+      <div class="add-comment-box" id="add-comment-box">
+        <h3>Join the discussion</h3>
+        <form id="comment-form">
+          <div class="form-group">
+            <textarea
+              id="comment-textarea"
+              placeholder="What are your thoughts on this story? Write a comment..."
+              rows="3"
+              required
+            ></textarea>
+          </div>
+          <div id="comment-error" class="form-error"></div>
+          <button type="submit" class="btn btn-primary" id="comment-submit-btn">Post Comment</button>
+        </form>
+      </div>
+
+      <!-- Login Prompt (Visible to guest users) -->
+      <div class="login-prompt" id="comment-login-prompt" style="display:none;">
+        <p>Please <a href="/login">login</a> or <a href="/register">register</a> to participate in comments.</p>
+      </div>
+
+      <!-- Comments List -->
+      <div class="comments-list" id="comments-list">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Blogify. Built with Vanilla JS, Node.js, Express & PostgreSQL.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
