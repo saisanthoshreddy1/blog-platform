@@ -3,18 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Blogify — Home</title>
+  <title>SS Blog — Home</title>
   <link rel="stylesheet" href="style.css">
-  <!-- Google Font: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-  <!-- Navigation Header -->
   <nav class="navbar">
     <div class="nav-container">
-      <a href="/" class="nav-brand">✍️ Blogify</a>
+      <a href="/" class="nav-brand">✍️ SS Blog</a>
       <div class="nav-links" id="nav-links">
         <a href="/" class="nav-link active">Home</a>
         <a href="/dashboard" class="nav-link" id="nav-dashboard" style="display:none;">Dashboard</a>
@@ -27,23 +25,19 @@
     </div>
   </nav>
 
-  <!-- Hero Section -->
   <header class="hero">
     <div class="hero-content">
-      <h1>Welcome to Blogify</h1>
+      <h1>Welcome to SS Blog</h1>
       <p>A place to share thoughts, tutorials, and creative stories</p>
     </div>
   </header>
 
-  <!-- Main Feed Section -->
   <main class="container">
-    <!-- Search Bar -->
     <div class="search-bar-row">
       <input type="text" id="search-input" placeholder="Search blog posts by title or content...">
       <button class="btn btn-primary" id="search-btn">Search</button>
     </div>
 
-    <!-- Blog Posts Container -->
     <section class="posts-section">
       <div class="loading-state" id="posts-loading">
         <div class="spinner"></div>
@@ -57,14 +51,12 @@
       </div>
 
       <div class="blog-grid" id="blog-grid">
-        <!-- Dynmically rendered via script.js -->
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
   <footer class="footer">
-    <p>&copy; 2026 Blogify. Built with Vanilla JS, Node.js, Express & PostgreSQL.</p>
+    <p>&copy; 2026 SS Blog by Sai Santhosh Reddy. Built with Vanilla JS, Node.js, Express & PostgreSQL.</p>
   </footer>
 
   <script src="script.js"></script>
